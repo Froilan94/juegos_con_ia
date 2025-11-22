@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Juegos - Mario & Ajedrez</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Juegos: Plataforma & Ajedrez</h1>
+    <div class="controls">
+      <button id="btn-juego1">Juego 1: Plataforma</button>
+      <button id="btn-juego2">Juego 2: Ajedrez</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="area-juego" class="area">
+      <!-- Canvas/DOM se inyecta por los scripts -->
+    </section>
+  </main>
+
+  <footer>
+    <small>Proyecto de demostración — Hecho para usar localmente</small>
+  </footer>
+
+  <script src="js/script1.js" defer></script>
+<script src="js/script2.js" defer></script>
+  <script>
+    // Control principal: alternar entre juegos
+    const btn1 = document.getElementById('btn-juego1');
+    const btn2 = document.getElementById('btn-juego2');
+    const area = document.getElementById('area-juego');
+
+    let active = null; // 'mario' | 'ajedrez'
+
+    btn1.addEventListener('click', () => {
+      if (active === 'mario') return;
+      active = 'mario';
+      area.innerHTML = '';
+      MarioGame.init(area);
+      AjedrezGame.destroy && AjedrezGame.destroy();
+    });
+
+    btn2.addEventListener('click', () => {
+      if (active === 'ajedrez') return;
+      active = 'ajedrez';
+      area.innerHTML = '';
+      AjedrezGame.init(area);
+      MarioGame.destroy && MarioGame.destroy();
+    });
+
+    // Auto-arranca el juego de plataforma al cargar
+    window.addEventListener('load', () => btn1.click());
+  </script>
+
+</body>
+</html>
